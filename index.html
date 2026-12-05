@@ -127,10 +127,10 @@
   .pcard .num{font-family:'Fraunces',serif;font-style:italic;color:var(--orange-2);font-size:15px}
   .pcard h3{font-family:'Fraunces',serif;font-weight:500;font-size:22px;line-height:1.25;margin-top:10px}
   .pcard p{margin-top:10px;font-size:15px;line-height:1.6;color:var(--muted)}
-  .pcard.wide{grid-column:span 2;background:linear-gradient(135deg,var(--navy-3),var(--navy-2) 70%)}
+  .pcard.more{background:transparent;border-style:dashed}
   .program-note{margin-top:28px;font-size:14px;color:var(--muted)}
-  @media (max-width:900px){.program-grid{grid-template-columns:repeat(2,1fr)}.pcard.wide{grid-column:span 2}}
-  @media (max-width:560px){.program-grid{grid-template-columns:1fr}.pcard.wide{grid-column:auto}}
+  @media (max-width:900px){.program-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.program-grid{grid-template-columns:1fr}}
 
   /* attendees */
   #attendees{border-top:1px solid var(--line)}
@@ -280,11 +280,12 @@
     <h2>Five ways into the same conversation.</h2>
     <p class="intro">Part festival, part working convening. Every format is built around one idea: the people who understand AI best and the people who reach the public best should be making things together.</p>
     <div class="program-grid">
-      <div class="pcard"><div class="num">01</div><h3>Screenings</h3><p>Films, documentaries, and shorts about the future we're heading into, each followed by a conversation with the filmmakers and researchers behind the questions.</p></div>
-      <div class="pcard"><div class="num">02</div><h3>Creator Lab</h3><p>Creators showcase their work, and the tools and companies they're building, to help millions of people make sense of AI.</p></div>
-      <div class="pcard"><div class="num">03</div><h3>Live Newsroom Briefings</h3><p>Researchers and policy experts walk journalists through what is actually happening inside AI, and what to watch for next.</p></div>
-      <div class="pcard"><div class="num">04</div><h3>Writers' Room Exchange</h3><p>Screenwriters, showrunners, and novelists sit down with researchers to tell truer, sharper stories about AI.</p></div>
-      <div class="pcard wide"><div class="num">05</div><h3>The Convening</h3><p>Invite-only sessions where researchers, policymakers, funders, and communicators work through what the public most needs to understand, and who is best placed to tell it.</p></div>
+      <div class="pcard"><div class="num">01</div><h3>Crossfire</h3><p>Live, on-the-record debates between people who disagree about where AI is heading, recorded and released so the argument reaches far beyond the room.</p></div>
+      <div class="pcard"><div class="num">02</div><h3>Premieres</h3><p>New films, documentaries, and shorts about AI, each screened with its filmmaker and a researcher on stage together.</p></div>
+      <div class="pcard"><div class="num">03</div><h3>Briefings</h3><p>Off-the-record sessions where researchers and policy experts walk journalists through what's actually happening inside AI, and what to watch next.</p></div>
+      <div class="pcard"><div class="num">04</div><h3>Creator Lab &amp; Pitches</h3><p>Creators show their work and the tools and companies they're building. The strongest projects pitch funders on stage.</p></div>
+      <div class="pcard"><div class="num">05</div><h3>The Studio</h3><p>A live recording stage where podcasters and YouTubers sit down with researchers on site, so the festival ships content the week it happens.</p></div>
+      <div class="pcard more"><div class="num">+</div><h3>And many more</h3><p>Writers' room exchanges, one-on-one office hours with insiders, 72-hour creator and researcher collaborations, and an invite-only convening at the center of it all.</p></div>
     </div>
     <p class="program-note">Lineup, films, and program details go to the updates list first.</p>
   </div>
