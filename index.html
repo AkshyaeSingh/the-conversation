@@ -137,6 +137,30 @@
   @media (max-width:900px){.program-grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:560px){.program-grid{grid-template-columns:1fr}}
 
+  /* hero pops: little creator/press notifications that follow the mouse */
+  .pops{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .pop{position:absolute;white-space:nowrap;font:600 13px/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.01em;color:var(--paper);background:rgba(27,42,78,.92);border:1px solid rgba(255,178,94,.45);border-radius:999px;padding:7px 12px;box-shadow:3px 3px 0 var(--orange);transform:translate(-50%,-50%);animation:pop 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+  .pop b{color:var(--orange-2);font-weight:600;margin-right:6px}
+  @keyframes pop{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+    12%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+    70%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,calc(-50% - 46px)) scale(.96)}
+  }
+
+  /* program likes */
+  .pcard{display:flex;flex-direction:column}
+  .like-row{margin-top:auto;padding-top:18px}
+  .program-grid:not(.likes-ready) .like-row{visibility:hidden}
+  .like{position:relative;display:inline-flex;align-items:center;gap:7px;font:600 13px/1 'Instrument Sans',system-ui,sans-serif;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 10px;cursor:pointer;transition:color .2s ease,border-color .2s ease,background .2s ease}
+  .like svg{width:15px;height:15px;fill:none;stroke:var(--orange-2);stroke-width:2;transition:transform .15s ease}
+  .like:hover{border-color:rgba(255,178,94,.45);color:var(--paper)}
+  .like:active svg{transform:scale(.85)}
+  .like:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+  .like[aria-pressed="true"]{color:var(--paper);border-color:var(--orange);background:rgba(244,118,43,.12)}
+  .like[aria-pressed="true"] svg{fill:var(--orange);stroke:var(--orange)}
+  .like .fly{position:absolute;left:11px;top:5px;color:var(--orange);font-size:12px;pointer-events:none}
+
   /* attendees */
   #attendees{border-top:1px solid var(--line)}
   #attendees h2{
@@ -289,14 +313,14 @@
     <h2>Five ways into the same conversation.</h2>
     <p class="intro">Part festival, part working convening. Every format is built around one idea: the people who understand AI best and the people who reach the public best should be making things together.</p>
     <div class="program-grid">
-      <div class="pcard"><div class="num">01</div><h3>Crossfire</h3><p>Live, on-the-record debates between people who disagree about where AI is heading, recorded and released so the argument reaches far beyond the room.</p></div>
-      <div class="pcard"><div class="num">02</div><h3>Premieres</h3><p>New films, documentaries, and shorts about AI, each screened with its filmmaker and a researcher on stage together.</p></div>
-      <div class="pcard"><div class="num">03</div><h3>Briefings</h3><p>Off-the-record sessions where researchers and policy experts walk journalists through what's actually happening inside AI, and what to watch next.</p></div>
-      <div class="pcard"><div class="num">04</div><h3>Creator Lab &amp; Pitches</h3><p>Creators show their work and the tools and companies they're building. The strongest projects pitch funders on stage.</p></div>
-      <div class="pcard"><div class="num">05</div><h3>The Studio</h3><p>A live recording stage where podcasters and YouTubers sit down with researchers on site, so the festival ships content the week it happens.</p></div>
+      <div class="pcard" data-id="crossfire"><div class="num">01</div><h3>Crossfire</h3><p>Live, on-the-record debates between people who disagree about where AI is heading, recorded and released so the argument reaches far beyond the room.</p><div class="like-row"><button class="like" type="button" data-id="crossfire" aria-pressed="false" aria-label="Like Crossfire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span class="n"></span></button></div></div>
+      <div class="pcard" data-id="premieres"><div class="num">02</div><h3>Premieres</h3><p>New films, documentaries, and shorts about AI, each screened with its filmmaker and a researcher on stage together.</p><div class="like-row"><button class="like" type="button" data-id="premieres" aria-pressed="false" aria-label="Like Premieres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span class="n"></span></button></div></div>
+      <div class="pcard" data-id="briefings"><div class="num">03</div><h3>Briefings</h3><p>Off-the-record sessions where researchers and policy experts walk journalists through what's actually happening inside AI, and what to watch next.</p><div class="like-row"><button class="like" type="button" data-id="briefings" aria-pressed="false" aria-label="Like Briefings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span class="n"></span></button></div></div>
+      <div class="pcard" data-id="creator-lab"><div class="num">04</div><h3>Creator Lab &amp; Pitches</h3><p>Creators show their work and the tools and companies they're building. The strongest projects pitch funders on stage.</p><div class="like-row"><button class="like" type="button" data-id="creator-lab" aria-pressed="false" aria-label="Like Creator Lab & Pitches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span class="n"></span></button></div></div>
+      <div class="pcard" data-id="studio"><div class="num">05</div><h3>The Studio</h3><p>A live recording stage where podcasters and YouTubers sit down with researchers on site, so the festival ships content the week it happens.</p><div class="like-row"><button class="like" type="button" data-id="studio" aria-pressed="false" aria-label="Like The Studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span class="n"></span></button></div></div>
       <div class="pcard more"><div class="num">+</div><h3>And many more</h3><p>Writers' room exchanges, one-on-one office hours with insiders, 72-hour creator and researcher collaborations, and an invite-only convening at the center of it all.</p></div>
     </div>
-    <p class="program-note">Lineup, films, and program details go to the updates list first.</p>
+    <p class="program-note">Like the formats you&#8217;d show up for. Lineup, films, and program details go to the updates list first.</p>
   </div>
 </section>
 
@@ -412,13 +436,136 @@
   (function(){
     const words = ["newsrooms","creators","filmmakers","writers' rooms","the public"];
     const el = document.getElementById("rotator");
+    const hero = document.querySelector("header.hero");
+    hero.dataset.word = words[0];
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let i = 0;
     setInterval(() => {
       i = (i + 1) % words.length;
       el.style.opacity = 0;
-      setTimeout(() => { el.textContent = words[i]; el.style.opacity = 1; }, 250);
+      setTimeout(() => { el.textContent = words[i]; hero.dataset.word = words[i]; el.style.opacity = 1; }, 250);
     }, 2600);
+  })();
+
+  // Hero pops: notifications matching the headline's current word. Mouse only, off under reduced motion.
+  (function(){
+    const hero = document.querySelector("header.hero");
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const T = "\uFE0E";
+    const SETS = {
+      "newsrooms": [["", "BREAKING"], ["", "Byline"], ["", "On the record"], ["", "Fact-checked"], ["", "Front page"]],
+      "creators": [["\u2665" + T, "48K"], ["+", "Subscribed"], ["\u25B6" + T, "1.2M views"], ["\u2197" + T, "Shared"], ["", "New comment"]],
+      "filmmakers": [["", "Take 2"], ["\u25B6" + T, "Premiere"], ["", "Now showing"], ["", "Final cut"], ["", "Rolling"]],
+      "writers' rooms": [["", "INT. LAB \u2013 NIGHT"], ["", "Draft 3"], ["", "Fade in"], ["", "Act two"], ["", "Cut to:"]],
+      "the public": [["\u2197" + T, "Shared"], ["\u2665" + T, "Liked"], ["", "Saved"], ["", "Reply"], ["+", "Following"]]
+    };
+    const layer = document.createElement("div");
+    layer.className = "pops";
+    layer.setAttribute("aria-hidden", "true");
+    hero.prepend(layer);
+    let lastX = -999, lastY = -999, lastT = 0, alive = 0, k = 0;
+    hero.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !fine.matches || calm.matches) return;
+      const now = performance.now();
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (alive >= 8 || now - lastT < 160 || Math.hypot(x - lastX, y - lastY) < 80) return;
+      lastT = now; lastX = x; lastY = y;
+      const set = SETS[hero.dataset.word] || SETS["newsrooms"];
+      const [glyph, text] = set[k++ % set.length];
+      const el = document.createElement("span");
+      el.className = "pop";
+      if (glyph) { const b = document.createElement("b"); b.textContent = glyph; el.append(b); }
+      el.append(text);
+      el.style.left = x + "px";
+      el.style.top = (y - 22) + "px";
+      alive++;
+      el.addEventListener("animationend", () => { el.remove(); alive--; }, { once: true });
+      layer.append(el);
+    }, { passive: true });
+  })();
+
+  // Program likes: shared counts from /api/likes, one like per browser per card.
+  (function(){
+    const grid = document.querySelector(".program-grid");
+    const btns = [...grid.querySelectorAll(".like")];
+    const API = "/api/likes";
+    const store = {
+      get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    };
+    let visitor = store.get("tc-visitor");
+    if (typeof visitor !== "string" || !/^[a-z0-9]{16,40}$/.test(visitor)) {
+      const a = new Uint8Array(12);
+      crypto.getRandomValues(a);
+      visitor = [...a].map((n) => n.toString(36).padStart(2, "0")).join("").slice(0, 24);
+      store.set("tc-visitor", visitor);
+    }
+    const liked = store.get("tc-liked") || {};
+    const counts = {};
+    const pending = new Set();
+    const render = () => btns.forEach((b) => {
+      const id = b.dataset.id, n = counts[id] || 0;
+      b.querySelector(".n").textContent = n > 0 ? n : "";
+      b.setAttribute("aria-pressed", liked[id] ? "true" : "false");
+    });
+    const burst = (b) => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !b.animate) return;
+      for (let i = 0; i < 3; i++) {
+        const s = document.createElement("span");
+        s.className = "fly";
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = "\u2665\uFE0E";
+        b.append(s);
+        const a = s.animate(
+          [{ opacity: 1, transform: "translate(0,0) scale(.8)" }, { opacity: 0, transform: "translate(" + (i - 1) * 14 + "px,-34px) scale(1.25)" }],
+          { duration: 650 + i * 90, easing: "ease-out" }
+        );
+        a.onfinish = () => s.remove();
+      }
+    };
+    async function load() {
+      try {
+        const r = await fetch(API, { cache: "no-store" });
+        if (!r.ok) return;
+        const d = await r.json();
+        for (const id in d.counts) if (!pending.has(id)) counts[id] = d.counts[id];
+        grid.classList.add("likes-ready");
+        render();
+      } catch (e) {}
+    }
+    btns.forEach((b) => b.addEventListener("click", async () => {
+      const id = b.dataset.id;
+      if (pending.has(id)) return;
+      const on = !liked[id];
+      const before = counts[id] || 0;
+      if (on) liked[id] = true; else delete liked[id];
+      counts[id] = Math.max(0, before + (on ? 1 : -1));
+      store.set("tc-liked", liked);
+      render();
+      if (on) burst(b);
+      pending.add(id);
+      try {
+        const r = await fetch(API, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ id, visitor, action: on ? "like" : "unlike" })
+        });
+        if (!r.ok) throw new Error(r.status);
+        counts[id] = (await r.json()).count;
+      } catch (e) {
+        if (on) delete liked[id]; else liked[id] = true;
+        counts[id] = before;
+        store.set("tc-liked", liked);
+      } finally {
+        pending.delete(id);
+        render();
+      }
+    }));
+    load();
+    setInterval(() => { if (!document.hidden) load(); }, 20000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
   })();
 
   document.getElementById("adminLink").addEventListener("click", async (e) => {
