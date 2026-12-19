@@ -137,15 +137,17 @@
   @media (max-width:900px){.program-grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:560px){.program-grid{grid-template-columns:1fr}}
 
-  /* hero pops: little creator/press notifications that follow the mouse */
+  /* hero pops: social action icons that float up from the mouse */
   .pops{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-  .pop{position:absolute;white-space:nowrap;font:600 13px/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.01em;color:var(--paper);background:rgba(27,42,78,.92);border:1px solid rgba(255,178,94,.45);border-radius:999px;padding:7px 12px;box-shadow:3px 3px 0 var(--orange);transform:translate(-50%,-50%);animation:pop 1.6s cubic-bezier(.2,.7,.3,1) forwards}
-  .pop b{color:var(--orange-2);font-weight:600;margin-right:6px}
+  .pop{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;animation:pop 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+  .pop svg{display:block;width:100%;height:100%;fill:none;stroke:var(--orange-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .pop.heart svg{fill:var(--orange);stroke:var(--orange)}
   @keyframes pop{
-    0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}
-    12%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+    0%{opacity:0;transform:scale(.4)}
+    15%{opacity:1;transform:scale(1.15)}
+    25%{transform:scale(1)}
     70%{opacity:1}
-    100%{opacity:0;transform:translate(-50%,calc(-50% - 46px)) scale(.96)}
+    100%{opacity:0;transform:translateY(-50px) scale(.9)}
   }
 
   /* program likes */
@@ -436,30 +438,26 @@
   (function(){
     const words = ["newsrooms","creators","filmmakers","writers' rooms","the public"];
     const el = document.getElementById("rotator");
-    const hero = document.querySelector("header.hero");
-    hero.dataset.word = words[0];
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let i = 0;
     setInterval(() => {
       i = (i + 1) % words.length;
       el.style.opacity = 0;
-      setTimeout(() => { el.textContent = words[i]; hero.dataset.word = words[i]; el.style.opacity = 1; }, 250);
+      setTimeout(() => { el.textContent = words[i]; el.style.opacity = 1; }, 250);
     }, 2600);
   })();
 
-  // Hero pops: notifications matching the headline's current word. Mouse only, off under reduced motion.
+  // Hero pops: heart, comment, send and save icons float up from the mouse. Mouse only, off under reduced motion.
   (function(){
     const hero = document.querySelector("header.hero");
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const T = "\uFE0E";
-    const SETS = {
-      "newsrooms": [["", "BREAKING"], ["", "Byline"], ["", "On the record"], ["", "Fact-checked"], ["", "Front page"]],
-      "creators": [["\u2665" + T, "48K"], ["+", "Subscribed"], ["\u25B6" + T, "1.2M views"], ["\u2197" + T, "Shared"], ["", "New comment"]],
-      "filmmakers": [["", "Take 2"], ["\u25B6" + T, "Premiere"], ["", "Now showing"], ["", "Final cut"], ["", "Rolling"]],
-      "writers' rooms": [["", "INT. LAB \u2013 NIGHT"], ["", "Draft 3"], ["", "Fade in"], ["", "Act two"], ["", "Cut to:"]],
-      "the public": [["\u2197" + T, "Shared"], ["\u2665" + T, "Liked"], ["", "Saved"], ["", "Reply"], ["+", "Following"]]
-    };
+    const ICONS = [
+      ["heart", '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>'],
+      ["comment", '<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/>'],
+      ["send", '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>'],
+      ["save", '<path d="M19 21l-7-5-7 5V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1z"/>']
+    ];
     const layer = document.createElement("div");
     layer.className = "pops";
     layer.setAttribute("aria-hidden", "true");
@@ -470,16 +468,15 @@
       const now = performance.now();
       const r = hero.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
-      if (alive >= 8 || now - lastT < 160 || Math.hypot(x - lastX, y - lastY) < 80) return;
+      if (alive >= 10 || now - lastT < 120 || Math.hypot(x - lastX, y - lastY) < 60) return;
       lastT = now; lastX = x; lastY = y;
-      const set = SETS[hero.dataset.word] || SETS["newsrooms"];
-      const [glyph, text] = set[k++ % set.length];
+      const [name, paths] = ICONS[k++ % ICONS.length];
       const el = document.createElement("span");
-      el.className = "pop";
-      if (glyph) { const b = document.createElement("b"); b.textContent = glyph; el.append(b); }
-      el.append(text);
+      el.className = "pop " + name;
+      el.innerHTML = '<svg viewBox="0 0 24 24">' + paths + "</svg>";
       el.style.left = x + "px";
-      el.style.top = (y - 22) + "px";
+      el.style.top = (y - 16) + "px";
+      el.style.rotate = (Math.random() * 30 - 15).toFixed(1) + "deg";
       alive++;
       el.addEventListener("animationend", () => { el.remove(); alive--; }, { once: true });
       layer.append(el);
